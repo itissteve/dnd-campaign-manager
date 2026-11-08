@@ -22,7 +22,7 @@ The DM sees and edits everything, and players only see what has been revealed to
 
 ## Architecture
 
-**Data:** a SQL database with tables for Campaigns, Sessions, Characters, NPCs, Locations, and Items, plus a join table for which character is carrying which item. Data access will use EF Core.
+**Data:** a SQL database with tables for Campaigns, Sessions, Characters, NPCs, Locations, and Items, plus join tables for which character is carrying which item, which NPCs showed up in each session, and which characters were there. Data access will use EF Core.
 
 **Interface:** Razor views with Bootstrap. A campaign dashboard as the landing page, detail pages for sessions or NPCs, and forms for adding and editing records. The user will be manipulating the data on the page, not just reading it.
 
@@ -43,6 +43,43 @@ This one is smaller and pointed at one thing: the session to session records for
 
 Start with campaigns, sessions, and NPCs, then add the rest if time allows. Once it comes together I'll use it for my own game to test the features.
 
+## Wireframes
+
+These are the first page designs for the app, built as HTML mockups with Bootstrap. They follow one path through the first slice (campaigns, sessions, and NPCs): open the campaign dashboard, log a session after a game, then look at an NPC who showed up in that session.
+
+### User flow
+
+![User flow diagram](wireframes/0-user-flow.png)
+
+### 1. Campaign Dashboard
+
+The landing page after picking a campaign. It shows the latest session, the party, and recently met NPCs. Hidden NPCs only show up for the DM.
+
+![Campaign dashboard](wireframes/1-campaign-dashboard.png)
+
+### 2. Log a Session
+
+The form filled in after each game, and where most of the data comes in. The example shows the error for a date in the future.
+
+![Log a session form](wireframes/2-log-a-session.png)
+
+- Session #, date, title, and summary are required. Title is 100 characters max.
+- Date played uses a custom validation check that rejects future dates.
+- NPCs met and Characters present are saved to join tables so the NPC page can use them.
+- DM notes stay hidden from players until "Reveal to players" is checked.
+
+### 3. NPC Details (DM view)
+
+Appearances and Met By are built from the session logs, so nothing on this page gets typed in twice.
+
+![NPC details, DM view](wireframes/3-npc-details-dm.png)
+
+### 4. NPC Details (player view)
+
+The same page signed in as a player. The DM Notes box and the Edit button aren't rendered at all.
+
+![NPC details, player view](wireframes/4-npc-details-player.png)
+
 ## Status
 
-Planning. No code yet.
+Planning and UI design. No code yet.
