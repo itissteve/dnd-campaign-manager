@@ -1,0 +1,81 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = Model.Campaign.Name;
+    bool isDm = Context.Session.IsDm();
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <h1 class="page-title">@Model.Campaign.Name</h1>
+        <div class="subtitle">
+            @Model.SessionCount sessions logged
+            @if (Model.Campaign.NextGame != null)
+            {
+                <text>&middot; Next game @Model.Campaign.NextGame.Value.ToString("ddd, MMM d")</text>
+            }
+        </div>
+    </div>
+    @if (isDm)
+    {
+        <a class="btn btn-wine" asp-controller="Session" asp-action="Add"><i class="bi bi-plus-lg"></i> Log a session</a>
+    }
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card mb-4">
+            <div class="card-header">Last Session</div>
+            <div class="card-body">
+                @if (Model.LastSession == null)
+                {
+                    <p class="card-text">No sessions logged yet.</p>
+                }
+                else
+                {
+                    <div class="subtitle small mb-1">Session @Model.LastSession.Number &middot; @Model.LastSession.DatePlayed.ToString("MMM d, yyyy")</div>
+                    <h5 class="card-title">@Model.LastSession.Title</h5>
+                    <p class="card-text">@Model.LastSession.Summary</p>
+                    <a asp-controller="Session" asp-action="Details" asp-route-id="@Model.LastSession.GameSessionId">Read full log <i class="bi bi-arrow-right"></i></a>
+                }
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">Party</div>
+            <div class="card-body pb-1">
+                <partial name="_PartyTable" model="Model.Party" />
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card">
+            <div class="card-header">Recently Met NPCs</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var (npc, lastSeen) in Model.RecentNpcs)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-start py-3 @(npc.IsHidden ? "dm-only" : "")">
+                        <div>
+                            <div class="fw-semibold @(npc.IsHidden ? "fst-italic" : "")">
+                                <a asp-controller="Npc" asp-action="Details" asp-route-id="@npc.NpcId">@npc.Name</a>
+                            </div>
+                            <div class="small subtitle">@npc.Role &middot; @npc.Location</div>
+                        </div>
+                        @if (npc.IsHidden)
+                        {
+                            <span class="badge badge-hidden"><i class="bi bi-eye-slash"></i> Hidden</span>
+                        }
+                        else if (lastSeen > 0)
+                        {
+                            <span class="badge bg-light text-dark border">S@(lastSeen)</span>
+                        }
+                    </li>
+                }
+            </ul>
+            <div class="card-body py-2"><a class="small" asp-controller="Npc" asp-action="Index">All NPCs <i class="bi bi-arrow-right"></i></a></div>
+        </div>
+    </div>
+</div>

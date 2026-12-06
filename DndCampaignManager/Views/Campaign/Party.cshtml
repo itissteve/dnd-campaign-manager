@@ -1,0 +1,16 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model List<Character>
+@{
+    ViewData["Title"] = "Party";
+}
+
+<h1 class="page-title">Party</h1>
+<div class="subtitle mb-4">@ViewBag.CampaignName</div>
+
+<div class="card">
+    <div class="card-body pb-1">
+        <partial name="_PartyTable" model="Model" />
+    </div>
+</div>

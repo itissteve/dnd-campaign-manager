@@ -1,0 +1,86 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model LogSessionViewModel
+@{
+    ViewData["Title"] = "Log a Session";
+}
+
+<h1 class="page-title">Log a Session</h1>
+<div class="subtitle mb-3">@Model.CampaignName</div>
+
+<form asp-action="Add" method="post">
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger py-2"><strong>Please fix the following:</strong>
+            <div asp-validation-summary="All" class="mb-0"></div>
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row g-3 mb-3">
+                <div class="col-md-2">
+                    <label asp-for="Number" class="form-label fw-semibold"></label>
+                    <input asp-for="Number" class="form-control" />
+                    <span asp-validation-for="Number"></span>
+                </div>
+                <div class="col-md-4">
+                    <label asp-for="DatePlayed" class="form-label fw-semibold"></label>
+                    <input asp-for="DatePlayed" class="form-control" />
+                    <span asp-validation-for="DatePlayed"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Title" class="form-label fw-semibold"></label>
+                    <input asp-for="Title" class="form-control" />
+                    <span asp-validation-for="Title"></span>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Summary" class="form-label fw-semibold"></label>
+                <textarea asp-for="Summary" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Summary"></span>
+            </div>
+
+            <div class="row g-4 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="NpcIds" class="form-label fw-semibold d-flex justify-content-between">
+                        NPCs met <a class="fw-normal small" asp-controller="Npc" asp-action="Add"><i class="bi bi-plus-lg"></i> New NPC</a>
+                    </label>
+                    <select asp-for="NpcIds" class="form-select" size="4"
+                            asp-items="@(new SelectList(Model.AllNpcs, "NpcId", "Name"))"></select>
+                    <div class="form-text">Hold Ctrl (Cmd on a Mac) to pick more than one.</div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label fw-semibold">Characters present</label>
+                    @foreach (var c in Model.AllCharacters)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="CharacterIds" value="@c.CharacterId"
+                                   id="char@(c.CharacterId)" checked="@Model.CharacterIds.Contains(c.CharacterId)" />
+                            <label class="form-check-label" for="char@(c.CharacterId)">@c.Name</label>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="dm-only rounded p-3 mb-3">
+                <label asp-for="DmNotes" class="form-label fw-semibold"></label>
+                <span class="badge badge-hidden ms-1"><i class="bi bi-eye-slash"></i> Hidden from players</span>
+                <textarea asp-for="DmNotes" class="form-control mb-2" rows="2"></textarea>
+                <div class="form-check">
+                    <input asp-for="DmNotesRevealed" class="form-check-input" />
+                    <label asp-for="DmNotesRevealed" class="form-check-label"></label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-wine px-4">Save</button>
+            <a class="btn btn-outline-secondary ms-2" asp-controller="Campaign" asp-action="Details" asp-route-id="1">Cancel</a>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

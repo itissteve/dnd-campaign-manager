@@ -1,0 +1,34 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model List<GameSession>
+@{
+    ViewData["Title"] = "Sessions";
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <h1 class="page-title">Sessions</h1>
+    @if (Context.Session.IsDm())
+    {
+        <a class="btn btn-wine" asp-action="Add"><i class="bi bi-plus-lg"></i> Log a session</a>
+    }
+</div>
+
+<div class="card">
+    <div class="card-body pb-1">
+        <table class="table mb-0">
+            <thead><tr><th>#</th><th>Date</th><th>Title</th><th>Summary</th></tr></thead>
+            <tbody>
+                @foreach (var s in Model)
+                {
+                    <tr>
+                        <td>@s.Number</td>
+                        <td class="text-nowrap">@s.DatePlayed.ToString("MMM d, yyyy")</td>
+                        <td class="text-nowrap"><a asp-action="Details" asp-route-id="@s.GameSessionId">@s.Title</a></td>
+                        <td>@(s.Summary.Length > 90 ? s.Summary.Substring(0, 90) + "..." : s.Summary)</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

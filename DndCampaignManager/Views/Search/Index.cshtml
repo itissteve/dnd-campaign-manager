@@ -1,0 +1,47 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model SearchViewModel
+@{
+    ViewData["Title"] = "Search";
+}
+
+<h1 class="page-title">Search</h1>
+<form class="d-flex my-3" asp-action="Index" method="get" style="max-width:420px">
+    <input class="form-control me-2" name="q" value="@Model.Query" placeholder="Search notes..." />
+    <button type="submit" class="btn btn-wine">Search</button>
+</form>
+
+@if (Model.Query.Length > 0)
+{
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">Sessions (@Model.Sessions.Count)</div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var s in Model.Sessions)
+                    {
+                        <li class="list-group-item">
+                            <a asp-controller="Session" asp-action="Details" asp-route-id="@s.GameSessionId">Session @s.Number: @s.Title</a>
+                            <div class="small subtitle">@s.DatePlayed.ToString("MMM d, yyyy")</div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card">
+                <div class="card-header">NPCs (@Model.Npcs.Count)</div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var n in Model.Npcs)
+                    {
+                        <li class="list-group-item">
+                            <a asp-controller="Npc" asp-action="Details" asp-route-id="@n.NpcId">@n.Name</a>
+                            <div class="small subtitle">@n.Role &middot; @n.Location</div>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+}

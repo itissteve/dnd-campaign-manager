@@ -1,0 +1,78 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model Npc
+@{
+    string action = ViewBag.Action;
+    ViewData["Title"] = action == "Add" ? "New NPC" : "Edit " + Model.Name;
+}
+
+<h1 class="page-title mb-3">@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+    @* keeps id on save *@
+    <input type="hidden" asp-for="NpcId" />
+    <input type="hidden" asp-for="CampaignId" />
+
+    <div class="card">
+        <div class="card-body">
+            <div class="row g-3 mb-3">
+                <div class="col-md-4">
+                    <label asp-for="Name" class="form-label fw-semibold"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Role" class="form-label fw-semibold"></label>
+                    <input asp-for="Role" class="form-control" />
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Location" class="form-label fw-semibold"></label>
+                    <input asp-for="Location" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label asp-for="Status" class="form-label fw-semibold"></label>
+                    <select asp-for="Status" class="form-select">
+                        <option>Alive</option>
+                        <option>Dead</option>
+                        <option>Unknown</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Notes" class="form-label fw-semibold"></label>
+                <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="dm-only rounded p-3 mb-3">
+                <label asp-for="DmNotes" class="form-label fw-semibold">DM notes</label>
+                <span class="badge badge-hidden ms-1"><i class="bi bi-eye-slash"></i> Hidden from players</span>
+                <textarea asp-for="DmNotes" class="form-control mb-2" rows="2"></textarea>
+                <div class="form-check">
+                    <input asp-for="DmNotesRevealed" class="form-check-input" />
+                    <label asp-for="DmNotesRevealed" class="form-check-label">Reveal DM notes to players</label>
+                </div>
+                <div class="form-check">
+                    <input asp-for="IsHidden" class="form-check-input" />
+                    <label asp-for="IsHidden" class="form-check-label">Hide this NPC from players</label>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-wine px-4">Save</button>
+            @if (action == "Add")
+            {
+                <a class="btn btn-outline-secondary ms-2" asp-action="Index">Cancel</a>
+            }
+            else
+            {
+                <a class="btn btn-outline-secondary ms-2" asp-action="Details" asp-route-id="@Model.NpcId">Cancel</a>
+            }
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

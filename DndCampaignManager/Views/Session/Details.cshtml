@@ -1,0 +1,83 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model GameSession
+@{
+    ViewData["Title"] = Model.Title;
+    bool isDm = Context.Session.IsDm();
+    var npcs = (List<Npc>)ViewBag.Npcs;
+    var characters = (List<Character>)ViewBag.Characters;
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <div>
+        <h1 class="page-title">@Model.Title</h1>
+        <div class="subtitle">Session @Model.Number &middot; @Model.DatePlayed.ToString("MMM d, yyyy")</div>
+    </div>
+    <a class="btn btn-outline-secondary" asp-action="Index">Back to Sessions</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card mb-4">
+            <div class="card-header">Summary</div>
+            <div class="card-body"><p class="card-text">@Model.Summary</p></div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Model.DmNotes) && (isDm || Model.DmNotesRevealed))
+        {
+            <div class="card @(Model.DmNotesRevealed ? "" : "dm-only")">
+                <div class="card-header d-flex justify-content-between align-items-center @(Model.DmNotesRevealed ? "" : "bg-transparent")">
+                    DM Notes
+                    @if (!Model.DmNotesRevealed)
+                    {
+                        <span class="badge badge-hidden fw-normal" style="font-family:system-ui"><i class="bi bi-eye-slash"></i> Hidden from players</span>
+                    }
+                </div>
+                <div class="card-body">
+                    <p class="card-text">@Model.DmNotes</p>
+                    @if (isDm)
+                    {
+                        <form asp-action="Reveal" asp-route-id="@Model.GameSessionId" method="post">
+                            <button type="submit" class="btn btn-sm btn-outline-dark">
+                                @if (Model.DmNotesRevealed)
+                                {
+                                    <i class="bi bi-eye-slash"></i> <text>Hide from players</text>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-eye"></i> <text>Reveal to players</text>
+                                }
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card mb-4">
+            <div class="card-header">NPCs Met</div>
+            <div class="card-body">
+                @if (npcs.Count == 0)
+                {
+                    <span class="subtitle">None</span>
+                }
+                @foreach (var n in npcs)
+                {
+                    <a class="chip text-decoration-none" asp-controller="Npc" asp-action="Details" asp-route-id="@n.NpcId">@n.Name</a>
+                }
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">Characters Present</div>
+            <div class="card-body">
+                @foreach (var c in characters)
+                {
+                    <span class="chip">@c.Name</span>
+                }
+            </div>
+        </div>
+    </div>
+</div>

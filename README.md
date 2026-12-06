@@ -80,6 +80,27 @@ The same page signed in as a player. The DM Notes box and the Edit button aren't
 
 ![NPC details, player view](wireframes/4-npc-details-player.png)
 
+## Prototype
+
+The first working version is in `DndCampaignManager/`. It is built from the ASP.NET Core MVC template (.NET 6) and turns the wireframes above into real pages.
+
+What works so far:
+
+- Campaign dashboard with the last session, the party, and recently met NPCs
+- Log a Session form with the required fields, the 100 character title limit, and the custom check that rejects a future date
+- Session list and session details, with NPCs met and characters present
+- NPC list, NPC details, and an add/edit form. Appearances and Met By are built from the session logs
+- DM and player views. The Switch button in the top bar flips between the DM and Pip (a player). Hidden NPCs and DM notes are not rendered for the player until the DM reveals them
+- Search across session logs and NPC notes
+
+To run it, open `DndCampaignManager.sln` in Visual Studio, or run `dotnet run --project DndCampaignManager` from the repo folder.
+
+Data is kept in memory for now, so anything added is gone when the app restarts. The sign in is also a stand-in.
+
 ## Status
 
-Planning and UI design. No code yet.
+Prototype. Next steps:
+
+- Move the data to a SQL database with EF Core
+- Real accounts for the DM and players
+- Party bios, loot, and locations

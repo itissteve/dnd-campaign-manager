@@ -1,0 +1,35 @@
+@* Steven Shryock
+   COP4813 Web Application Programming - MyApp Prototype: DnD Campaign Manager
+   December 2026 *@
+@model List<Npc>
+@{
+    ViewData["Title"] = "NPCs";
+}
+
+<div class="d-flex justify-content-between align-items-end mb-4">
+    <h1 class="page-title">NPCs</h1>
+    @if (Context.Session.IsDm())
+    {
+        <a class="btn btn-wine" asp-action="Add"><i class="bi bi-plus-lg"></i> New NPC</a>
+    }
+</div>
+
+<div class="card">
+    <ul class="list-group list-group-flush">
+        @foreach (var npc in Model)
+        {
+            <li class="list-group-item d-flex justify-content-between align-items-start py-3 @(npc.IsHidden ? "dm-only" : "")">
+                <div>
+                    <div class="fw-semibold @(npc.IsHidden ? "fst-italic" : "")">
+                        <a asp-action="Details" asp-route-id="@npc.NpcId">@npc.Name</a>
+                    </div>
+                    <div class="small subtitle">@npc.Role &middot; @npc.Location</div>
+                </div>
+                @if (npc.IsHidden)
+                {
+                    <span class="badge badge-hidden"><i class="bi bi-eye-slash"></i> Hidden</span>
+                }
+            </li>
+        }
+    </ul>
+</div>
